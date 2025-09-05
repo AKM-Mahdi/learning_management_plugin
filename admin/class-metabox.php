@@ -5,24 +5,6 @@ class WM_LMS_METABOX {
         add_action("cmb2_admin_init", [ $this,"register_chapter_metabox"] );
         add_action("cmb2_admin_init", [ $this,"register_course_metabox"] );
     } 
-    
-
-    public function get_chapters() {
-    $chapters = get_posts([
-        'post_type'      => 'chapter',
-        'numberposts'    => -1,       // get all chapters
-        'post_status'    => 'publish', // only published chapters
-        'orderby'        => 'title',
-        'order'          => 'ASC',
-    ]);
-    $options = [];
-    if( $chapters ) {
-        foreach($chapters as $chapter) {
-            $options[$chapter->ID] = $chapter->post_title;
-        }
-    }
-    return $options;
-}
 
     function register_chapter_metabox(){ 
         $cmb = new_cmb2_box( [
@@ -89,6 +71,23 @@ class WM_LMS_METABOX {
         ]);
     }
 
+    public function get_chapters() {
+    $chapters = get_posts([
+        'post_type'      => 'chapter',
+        'numberposts'    => -1,       // get all chapters
+        'post_status'    => 'publish', // only published chapters
+        'orderby'        => 'title',
+        'order'          => 'ASC',
+    ]);
+    $options = [];
+    if( $chapters ) {
+        foreach($chapters as $chapter) {
+            $options[$chapter->ID] = $chapter->post_title;
+        }
+    }
+    return $options;
+}
+
     function register_course_metabox() {   
          $cmb = new_cmb2_box( [
             'id'            => 'course-details',
@@ -113,8 +112,8 @@ class WM_LMS_METABOX {
         ]);
 
         $cmb->add_group_field( $chapter_group, [
-            'name'    => 'Select Chapter',
-            'id'      => 'select_chapter',
+            'name'    => 'chapter',
+            'id'      => 'chapter_id',
             'type'    => 'select',
             'options_cb' => [$this, 'get_chapters'],
         ]);
